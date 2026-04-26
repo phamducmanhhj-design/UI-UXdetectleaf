@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  CalendarDays,
   CreditCard,
   LayoutDashboard,
   MessageSquareText,
@@ -16,12 +17,13 @@ import { Logo } from "@/components/layout/logo";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Tổng quan", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Xác thực ảnh", href: "/dashboard/diagnosis", icon: ScanSearch },
-  { label: "Chat tư vấn", href: "/dashboard/chat", icon: MessageSquareText },
-  { label: "Lịch sử", href: "/dashboard/history", icon: ShieldCheck },
-  { label: "Gói dịch vụ", href: "/dashboard/pricing", icon: CreditCard },
-  { label: "Hồ sơ", href: "/dashboard/profile", icon: UserRound },
+  { label: "Tong quan", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Xac thuc anh", href: "/dashboard/diagnosis", icon: ScanSearch },
+  { label: "Ke hoach trong cay", href: "/dashboard/crop-plans", icon: CalendarDays },
+  { label: "Chat tu van", href: "/dashboard/chat", icon: MessageSquareText },
+  { label: "Lich su", href: "/dashboard/history", icon: ShieldCheck },
+  { label: "Goi dich vu", href: "/dashboard/pricing", icon: CreditCard },
+  { label: "Ho so", href: "/dashboard/profile", icon: UserRound },
 ];
 
 export function Sidebar({
@@ -57,9 +59,9 @@ export function Sidebar({
             </div>
             <div>
               <p className="text-xs uppercase tracking-[0.24em] text-emerald-50/60">
-                AI pipeline
+                Lich thong minh
               </p>
-              <p className="mt-1 text-sm font-semibold text-white">YOLO • RAG • Expert</p>
+              <p className="mt-1 text-sm font-semibold text-white">Cham cay theo dia diem va thoi tiet</p>
             </div>
           </div>
         </div>
@@ -90,14 +92,13 @@ export function Sidebar({
 
         <div className="mt-auto rounded-[28px] border border-white/10 bg-gradient-to-br from-brand-800/80 via-brand-900 to-brand-800 p-5 shadow-inner">
           <p className="text-xs uppercase tracking-[0.24em] text-emerald-100/60">
-            Leafiq Plus
+            Leafiq Planner
           </p>
           <h3 className="mt-3 font-display text-xl font-semibold">
-            Mở khóa chat tư vấn chuyên sâu
+            Theo doi tung viec can lam cho vu trong
           </h3>
           <p className="mt-2 text-sm leading-6 text-emerald-50/75">
-            Trải nghiệm hội thoại với Light RAG và chuyên gia để chuẩn hóa ảnh đầu vào và chuẩn bị
-            dữ liệu tốt hơn trước khi CNN ra mắt.
+            Tao ke hoach theo dia diem, xem viec can lam hom nay va nhan nhac viec dung luc.
           </p>
         </div>
       </aside>

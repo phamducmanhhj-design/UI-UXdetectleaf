@@ -3,11 +3,11 @@ import { Check, Minus } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 const rows = [
-  { feature: "YOLO kiểm tra ảnh có phải lá cây", free: true, pro: true, plus: true },
-  { feature: "Lưu lịch sử xác thực ảnh", free: true, pro: true, plus: true },
-  { feature: "Chat AI Light RAG tư vấn bước tiếp theo", free: false, pro: false, plus: true },
+  { feature: "Kiểm tra ảnh lá cây", free: true, pro: true, plus: true },
+  { feature: "Lưu lịch sử sử dụng", free: true, pro: true, plus: true },
+  { feature: "Chat AI hỏi đáp nhanh", free: false, pro: false, plus: true },
   { feature: "Chat với chuyên gia nông nghiệp", free: false, pro: false, plus: true },
-  { feature: "Quyền truy cập sớm CNN khi ra mắt", free: false, pro: true, plus: true },
+  { feature: "Ưu tiên tính năng mới", free: false, pro: true, plus: true },
 ];
 
 function Cell({ active }: { active: boolean }) {

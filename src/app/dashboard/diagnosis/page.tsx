@@ -14,11 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { mockDiagnoses } from "@/data/mock/diagnoses";
-import {
-  createPreviewDataUrl,
-  detectLeafInImage,
-  type LeafDetectionResult,
-} from "@/lib/leaf-detector";
+import { createPreviewDataUrl, detectLeafInImage, type LeafDetectionResult } from "@/lib/leaf-detector";
 import { formatConfidence } from "@/lib/utils";
 import {
   CameraPreviewState,
@@ -51,48 +47,46 @@ function buildGeneratedRecord({
   detection: LeafDetectionResult;
   inputMethod: DiagnosisInputMethod;
 }): DiagnosisRecord {
-  const plant = inputMethod === "sample" ? template.plant : "Chưa phân loại cây";
-
   return {
     id: `user-${Date.now()}`,
-    plant,
-    disease: "Ảnh lá đã xác thực",
+    plant: inputMethod === "sample" ? template.plant : "Chưa xác định loại cây",
+    disease: "Ảnh lá đã được xác nhận",
     confidence: detection.confidence,
-    severity: "Chờ CNN",
+    severity: "Đã kiểm tra",
     classificationReady: false,
     image: previewUrl,
     createdAt: new Date().toISOString(),
     note:
       inputMethod === "sample"
-        ? `YOLO đã xác nhận ${inputMethodLabelMap[inputMethod]} là ảnh lá ${template.plant.toLowerCase()} hợp lệ. CNN phân loại bệnh sẽ được bổ sung sau.`
-        : `YOLO đã xác nhận ${inputMethodLabelMap[inputMethod]} là ảnh lá cây hợp lệ. Hệ thống hiện chưa chạy CNN phân loại cây và bệnh.`,
+        ? `Hệ thống đã xác nhận ${inputMethodLabelMap[inputMethod]} là ảnh lá hợp lệ.`
+        : `Hệ thống đã xác nhận ${inputMethodLabelMap[inputMethod]} là ảnh lá hợp lệ.`,
     yoloVerified: true,
     leafConfidence: detection.confidence,
     leafCheckNote: detection.reason,
     inputMethod,
     origin: "user",
     symptomSummary:
-      "Leafiq hiện dừng ở bước xác thực ảnh lá bằng YOLO. Ảnh này đã đạt điều kiện đầu vào và có thể được lưu để dùng lại khi lớp CNN được tích hợp sau.",
+      "Ảnh này đã qua bước kiểm tra đầu vào và có thể lưu lại để dùng cho các bước tiếp theo.",
     causes: [
-      `Tỉ lệ vùng thực vật đạt ${formatConfidence(detection.plantLikeRatio)}.`,
-      `Tỉ lệ vùng xanh nổi bật đạt ${formatConfidence(detection.greenRatio)}.`,
+      `Mức nhận biết phần lá đạt ${formatConfidence(detection.plantLikeRatio)}.`,
+      `Mức nhận biết vùng màu xanh đạt ${formatConfidence(detection.greenRatio)}.`,
       `${inputMethodLabelMap[inputMethod]} đã được đọc ổn định trên trình duyệt.`,
     ],
     recommendations: [
       {
-        title: "Bước nên làm tiếp",
+        title: "Bạn có thể làm tiếp",
         items: [
-          "Lưu ảnh này vào lịch sử để dùng lại khi CNN được bổ sung.",
-          "Chụp thêm 2 đến 3 ảnh ở các góc khác nhau để làm bộ dữ liệu đầu vào tốt hơn.",
-          "Dùng chat Light RAG để hỏi về cách chụp ảnh nông nghiệp và chuẩn hóa dữ liệu hiện trường.",
+          "Lưu ảnh này để xem lại sau.",
+          "Chụp thêm 2 đến 3 ảnh ở các góc khác nhau để dễ theo dõi hơn.",
+          "Mở phần chat để hỏi AI hoặc chuyên gia về bước tiếp theo.",
         ],
       },
       {
-        title: "Mẹo trước khi có CNN",
+        title: "Để ảnh rõ hơn",
         items: [
-          "Ưu tiên ảnh đủ sáng, nền gọn và phiến lá chiếm phần lớn khung hình.",
-          "Tránh rung tay hoặc chụp lúc lá bị khuất, vì sẽ làm giảm chất lượng dữ liệu cho giai đoạn sau.",
-          "Ghi lại ngày chụp và bối cảnh ruộng hoặc chậu cây để có thêm context cho chat hoặc chuyên gia.",
+          "Ưu tiên đủ sáng và nền gọn.",
+          "Đưa chiếc lá vào gần giữa khung hình.",
+          "Tránh rung tay hoặc để vật khác che lá.",
         ],
       },
     ],
@@ -113,15 +107,13 @@ export default function DashboardDiagnosisPage() {
   const [cameraSupported, setCameraSupported] = useState(false);
   const [cameraState, setCameraState] = useState<CameraPreviewState>("idle");
   const [cameraError, setCameraError] = useState<string | null>(null);
-  const [cameraFacingMode, setCameraFacingMode] = useState<"environment" | "user">(
-    "environment",
-  );
+  const [cameraFacingMode, setCameraFacingMode] = useState<"environment" | "user">("environment");
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
   const currentPlan = user?.currentPlan ?? "free";
   const busy = status === "uploading" || status === "scanning";
-  const ragLocked = currentPlan !== "plus";
+  const chatLocked = currentPlan === "free";
 
   useEffect(() => {
     setCameraSupported(
@@ -156,9 +148,7 @@ export default function DashboardDiagnosisPage() {
       typeof navigator.mediaDevices.getUserMedia !== "function"
     ) {
       setCameraState("unsupported");
-      setCameraError(
-        "TrÃ¬nh duyá»‡t hiá»‡n táº¡i chÆ°a há»— trá»£ camera trá»±c tiáº¿p. Báº¡n hÃ£y dÃ¹ng tÃ¹y chá»n táº£i áº£nh hoáº·c camera thiáº¿t bá»‹.",
-      );
+      setCameraError("Trình duyệt hiện tại chưa hỗ trợ camera trực tiếp. Bạn có thể tải ảnh từ thiết bị.");
       return;
     }
 
@@ -186,9 +176,7 @@ export default function DashboardDiagnosisPage() {
       setCameraState("live");
     } catch {
       stopCameraStream("error");
-      setCameraError(
-        "KhÃ´ng thá»ƒ má»Ÿ camera. Báº¡n hÃ£y cho phÃ©p truy cáº­p camera hoáº·c chuyá»ƒn sang táº£i áº£nh tá»« thiáº¿t bá»‹.",
-      );
+      setCameraError("Không thể mở camera. Hãy cho phép truy cập camera hoặc chuyển sang tải ảnh.");
     }
   }
 
@@ -197,7 +185,7 @@ export default function DashboardDiagnosisPage() {
 
     if (!video || !video.videoWidth || !video.videoHeight) {
       setCameraState("error");
-      setCameraError("Camera chÆ°a sáºµn sÃ ng Ä‘á»ƒ chá»¥p. Báº¡n hÃ£y thá»­ má»Ÿ láº¡i camera.");
+      setCameraError("Camera chưa sẵn sàng để chụp. Hãy thử mở lại camera.");
       return;
     }
 
@@ -208,7 +196,7 @@ export default function DashboardDiagnosisPage() {
     const context = canvas.getContext("2d");
     if (!context) {
       setCameraState("error");
-      setCameraError("KhÃ´ng thá»ƒ táº¡o khung chá»¥p trÃªn thiáº¿t bá»‹ hiá»‡n táº¡i.");
+      setCameraError("Thiết bị hiện tại không hỗ trợ chụp ảnh từ camera.");
       return;
     }
 
@@ -220,7 +208,7 @@ export default function DashboardDiagnosisPage() {
 
     if (!blob) {
       setCameraState("error");
-      setCameraError("KhÃ´ng thá»ƒ xuáº¥t áº£nh tá»« camera. Báº¡n hÃ£y thá»­ láº¡i.");
+      setCameraError("Không thể lấy ảnh từ camera. Hãy thử lại.");
       return;
     }
 
@@ -240,7 +228,7 @@ export default function DashboardDiagnosisPage() {
   }
 
   const processSteps = useMemo<StepItem[]>(() => {
-    const yoloState: DiagnosisStepState =
+    const checkState: DiagnosisStepState =
       status === "invalid-image"
         ? "warning"
         : status === "scanning"
@@ -251,10 +239,9 @@ export default function DashboardDiagnosisPage() {
               ? "queued"
               : "idle";
 
-    const roadmapState: DiagnosisStepState =
-      status === "success" || previewUrl ? "queued" : "idle";
+    const saveState: DiagnosisStepState = status === "success" || previewUrl ? "queued" : "idle";
 
-    const ragState: DiagnosisStepState = ragLocked
+    const chatState: DiagnosisStepState = chatLocked
       ? "locked"
       : status === "success"
         ? "success"
@@ -265,47 +252,43 @@ export default function DashboardDiagnosisPage() {
     return [
       {
         key: "yolo",
-        title: "YOLO xác thực ảnh có phải lá cây",
-        description:
-          "Leafiq phân tích vùng xanh, hình dạng thực vật và độ bão hòa ngay trên trình duyệt để xác nhận ảnh đầu vào có phải lá cây hay không.",
-        state: yoloState,
+        title: "Kiểm tra ảnh",
+        description: "Hệ thống xem ảnh bạn gửi có đúng là lá cây hay không.",
+        state: checkState,
         detail:
           status === "invalid-image"
-            ? leafAnalysis?.reason ??
-              "Ảnh hiện tại chưa đủ điều kiện để được xác nhận là lá cây hợp lệ."
+            ? leafAnalysis?.reason ?? "Ảnh này chưa đủ điều kiện để xác nhận là lá cây."
             : status === "success"
-              ? `YOLO đã xác nhận ảnh đầu vào là lá cây với độ tin cậy ${formatConfidence(
+              ? `Ảnh đã được xác nhận là lá cây với độ tin cậy ${formatConfidence(
                   leafAnalysis?.confidence ?? 0,
                 )}.`
               : status === "scanning"
-                ? "Đang quét các vùng màu thực vật và cấu trúc ảnh để xác thực đầu vào."
-                : "Tải ảnh hoặc chụp ảnh lá để bắt đầu bước xác thực đầu vào.",
+                ? "Đang kiểm tra nội dung ảnh..."
+                : "Chọn ảnh để bắt đầu.",
       },
       {
         key: "roadmap",
-        title: "CNN phân loại bệnh sẽ bổ sung sau",
-        description:
-          "Phiên bản hiện tại chỉ xác thực ảnh có phải lá cây hay không. Sau khi có YOLO, lớp CNN sẽ được tích hợp ở giai đoạn tiếp theo.",
-        state: roadmapState,
+        title: "Lưu kết quả",
+        description: "Ảnh hợp lệ sẽ được lưu để bạn xem lại sau.",
+        state: saveState,
         detail:
           status === "success"
-            ? "Ảnh hợp lệ đã được lưu sẵn trong lịch sử để dùng lại khi mô hình CNN được bổ sung."
-            : "Khi YOLO xác thực xong, ảnh đầu vào sạch sẽ sẵn sàng cho lộ trình CNN sau này.",
+            ? "Ảnh đã được lưu để dùng lại trong các bước tiếp theo."
+            : "Sau khi ảnh hợp lệ, hệ thống sẽ lưu lại cho bạn.",
       },
       {
         key: "rag",
-        title: "Light RAG tư vấn bước tiếp theo",
-        description:
-          "Sau khi ảnh qua YOLO, bạn có thể dùng chat Light RAG để hỏi về cách chụp ảnh tốt hơn, chuẩn bị dữ liệu và quy trình nông nghiệp liên quan.",
-        state: ragState,
-        detail: ragLocked
-          ? "Free và Pro vẫn xem được kết quả xác thực ảnh. Nâng cấp Plus để mở khóa tư vấn hội thoại và chat chuyên gia."
+        title: "Chat hỗ trợ",
+        description: "Sau khi có ảnh hợp lệ, bạn có thể tiếp tục hỏi AI hoặc chuyên gia.",
+        state: chatState,
+        detail: chatLocked
+          ? "Gói hiện tại chỉ xem được kết quả kiểm tra ảnh."
           : status === "success"
-            ? "Ảnh vừa xác thực đã sẵn sàng làm context cho chat Light RAG."
-            : "Hoàn tất bước YOLO để bật context cho lớp chat tư vấn.",
+            ? "Ảnh này đã sẵn sàng để dùng tiếp trong phần chat."
+            : "Hoàn tất kiểm tra ảnh để tiếp tục sang phần chat.",
       },
     ];
-  }, [leafAnalysis, previewUrl, ragLocked, status]);
+  }, [chatLocked, leafAnalysis, previewUrl, status]);
 
   async function applySelectedFile(file: File, method: DiagnosisInputMethod) {
     try {
@@ -341,8 +324,7 @@ export default function DashboardDiagnosisPage() {
     const fallbackTemplate = mockDiagnoses[runCount % mockDiagnoses.length];
     const activePreview = previewUrl ?? fallbackTemplate.image;
     const activeMethod = inputMethod ?? "sample";
-    const template =
-      mockDiagnoses.find((item) => item.id === selectedTemplateId) ?? fallbackTemplate;
+    const template = mockDiagnoses.find((item) => item.id === selectedTemplateId) ?? fallbackTemplate;
 
     if (!previewUrl) {
       setPreviewUrl(fallbackTemplate.image);
@@ -385,7 +367,7 @@ export default function DashboardDiagnosisPage() {
         greenRatio: 0,
         plantLikeRatio: 0,
         averageSaturation: 0,
-        reason: "Không thể đọc ảnh này để phân tích. Bạn hãy thử ảnh khác rõ hơn hoặc chụp lại lá.",
+        reason: "Không thể đọc ảnh này để kiểm tra. Hãy thử ảnh khác rõ hơn.",
       });
       setStatus("invalid-image");
     }
@@ -445,13 +427,13 @@ export default function DashboardDiagnosisPage() {
             href={`/dashboard/results/${selectedRecord.id}`}
             className={buttonVariants({ variant: "primary" })}
           >
-            Xem kết quả xác thực
+            Xem kết quả
           </Link>
         ) : null}
         {selectedRecord && status === "success" ? (
           <Link href="/dashboard/chat" className={buttonVariants({ variant: "secondary" })}>
             <MessageSquareText size={16} />
-            Mở chat Light RAG
+            Mở chat
           </Link>
         ) : null}
       </div>
@@ -461,7 +443,7 @@ export default function DashboardDiagnosisPage() {
           <div className="grid gap-4 md:grid-cols-3">
             <div className="rounded-[24px] bg-emerald-50 p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">
-                Độ tin cậy YOLO
+                Độ tin cậy
               </p>
               <p className="mt-3 font-display text-3xl font-semibold text-ink">
                 {formatConfidence(leafAnalysis.confidence)}
@@ -469,7 +451,7 @@ export default function DashboardDiagnosisPage() {
             </div>
             <div className="rounded-[24px] bg-emerald-50 p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">
-                Vùng thực vật
+                Phần lá nhận biết được
               </p>
               <p className="mt-3 font-display text-3xl font-semibold text-ink">
                 {formatConfidence(leafAnalysis.plantLikeRatio)}
@@ -477,7 +459,7 @@ export default function DashboardDiagnosisPage() {
             </div>
             <div className="rounded-[24px] bg-emerald-50 p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">
-                Vùng xanh
+                Màu xanh nhận biết được
               </p>
               <p className="mt-3 font-display text-3xl font-semibold text-ink">
                 {formatConfidence(leafAnalysis.greenRatio)}
@@ -495,11 +477,11 @@ export default function DashboardDiagnosisPage() {
             </div>
             <div>
               <h3 className="font-display text-2xl font-semibold text-amber-950">
-                Ảnh đầu vào chưa được xác nhận là lá cây
+                Ảnh này chưa được xác nhận là lá cây
               </h3>
               <p className="mt-3 text-sm leading-7 text-amber-900/80">
                 {leafAnalysis?.reason ??
-                  "Bạn hãy thử chụp cận hơn vào phiến lá, tăng ánh sáng hoặc đổi sang ảnh có phần lá chiếm diện tích lớn hơn."}
+                  "Hãy thử chụp gần hơn vào lá, tăng ánh sáng hoặc đổi sang một ảnh rõ hơn."}
               </p>
             </div>
           </div>
@@ -510,7 +492,7 @@ export default function DashboardDiagnosisPage() {
 
       <DiagnosisResultCard
         record={selectedRecord}
-        locked={ragLocked && status === "success"}
+        locked={chatLocked && status === "success"}
         onUpgrade={() => setUpgradeOpen(true)}
       />
 
@@ -521,11 +503,10 @@ export default function DashboardDiagnosisPage() {
           </div>
           <div>
             <h3 className="font-display text-2xl font-semibold">
-              Phiên bản hiện tại tập trung YOLO xác thực ảnh lá
+              Hiện tại hệ thống tập trung vào bước kiểm tra ảnh lá
             </h3>
             <p className="mt-2 text-sm leading-7 text-emerald-50/75">
-              Ảnh tải lên hoặc ảnh chụp được xác thực trên trình duyệt và lưu lại để dùng cho chat
-              Light RAG cũng như cho lớp CNN trong giai đoạn tiếp theo.
+              Bạn chỉ cần tải ảnh hoặc chụp ảnh. Nếu ảnh phù hợp, hệ thống sẽ lưu lại để bạn xem lại và tiếp tục sử dụng ở các bước sau.
             </p>
           </div>
         </div>

@@ -98,7 +98,6 @@ export interface ChatMessage {
   role: "assistant" | "user";
   content: string;
   createdAt: string;
-  citations?: RagCitation[];
 }
 
 export interface QuickPrompt {
@@ -114,39 +113,8 @@ export interface UserProfile {
   currentPlan: PlanTier;
 }
 
-export type ChatWorkspace = "rag" | "advisory";
-export type AdvisoryMode = "advisor" | "expert";
-export type ChatMode = "rag" | "advisor" | "expert";
-
-export type RagDocCategory = "source" | "etl" | "taxonomy" | "diagnosis";
-
-export interface RagSource {
-  sourceId: string;
-  name: string;
-  url: string;
-  license: string;
-  trustLevel: "official" | "research" | "open-data";
-}
-
-export interface RagDocument {
-  id: string;
-  title: string;
-  summary: string;
-  content: string;
-  language: "vi" | "en";
-  category: RagDocCategory;
-  docType: "guide" | "portal" | "dataset_metadata" | "policy" | "playbook";
-  tags: string[];
-  source: RagSource;
-}
-
-export interface RagCitation {
-  id: string;
-  title: string;
-  sourceName: string;
-  url: string;
-  license: string;
-}
+export type ChatWorkspace = "assistant" | "expert";
+export type ChatMode = "assistant" | "expert";
 
 export interface ChatApiRequest {
   query: string;
@@ -157,8 +125,175 @@ export interface ChatApiRequest {
 export interface ChatApiResponse {
   mode: ChatMode;
   answer: string;
-  citations?: RagCitation[];
-  retrievedDocs: RagDocument[];
-  kbSize: number;
   generatedAt: string;
+}
+
+export type CropPlanStatus =
+  | "draft"
+  | "active"
+  | "paused"
+  | "completed"
+  | "needs_review"
+  | "archived";
+
+export type CropPlanStepStatus =
+  | "pending"
+  | "current"
+  | "completed"
+  | "skipped"
+  | "delayed";
+
+export interface CropCatalogItem {
+  id: number;
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  default_planting_modes: string[];
+  is_beginner_friendly: boolean;
+}
+
+export interface CropLocation {
+  id: number;
+  name: string;
+  lat: number;
+  lon: number;
+  address_text: string;
+  timezone: string;
+  is_default: boolean;
+  admin_area_1?: string;
+  admin_area_2?: string;
+}
+
+export interface WeatherSnapshot {
+  id: number;
+  source: string;
+  time_range_start: string;
+  time_range_end: string;
+  daily_series: Array<Record<string, number | string>>;
+  derived_metrics: Record<string, number | string>;
+  fetched_at: string;
+}
+
+export interface CropPlanStep {
+  id: number;
+  phase_key: string;
+  step_number: number;
+  title: string;
+  short_label: string;
+  description: string;
+  why_this_step_matters: string;
+  prerequisites: string[];
+  tools_needed: string[];
+  estimated_duration_minutes: number;
+  suggested_start_time: string;
+  suggested_end_time: string;
+  repeat_rule: Record<string, unknown> | null;
+  reminder_times: string[];
+  completion_condition: string;
+  risk_notes: string[];
+  weather_dependency: Record<string, unknown>;
+  water_amount:
+    | {
+        value: number;
+        unit: string;
+      }
+    | null;
+  fertilizer_amount:
+    | {
+        value: number;
+        unit: string;
+      }
+    | null;
+  sunlight_requirement_text: string;
+  dependency_step_ids: number[];
+  status: CropPlanStepStatus;
+  delay_reason: string;
+  sort_key: string;
+  user_notes: string;
+  completed_at: string | null;
+}
+
+export interface ReminderItem {
+  id: number;
+  crop_plan: number;
+  step: number | null;
+  step_title: string;
+  title: string;
+  body: string;
+  deep_link: string;
+  trigger_time: string;
+  fallback_trigger_time: string | null;
+  priority: string;
+  type: string;
+  channel: string;
+  status: string;
+  read: boolean;
+  completed_or_not: boolean;
+  payload: Record<string, unknown>;
+}
+
+export interface CropPlan {
+  id: number;
+  crop: CropCatalogItem;
+  location: CropLocation;
+  weather_snapshot: WeatherSnapshot | null;
+  title: string;
+  planting_mode: string;
+  area_value: string | number | null;
+  area_unit: string;
+  plant_count: number;
+  planned_start_date: string;
+  recommended_start_date: string | null;
+  status: CropPlanStatus;
+  suitability_score: number;
+  suitability_level: string;
+  summary: string;
+  ai_reasoning_summary: string;
+  plan_goal: string;
+  experience_level: string;
+  plan_version: number;
+  metadata: Record<string, any>;
+  steps: CropPlanStep[];
+  reminders: ReminderItem[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CropPlanPreview {
+  crop: CropCatalogItem;
+  location: {
+    name: string;
+    lat: number;
+    lon: number;
+    address_text: string;
+    timezone: string;
+  };
+  summary: {
+    planned_start_date: string;
+    recommended_start_date: string;
+    suitability_score: number;
+    suitability_level: string;
+    key_warnings: string[];
+    reasoning_summary: string;
+    climate_metrics: Record<string, number | string>;
+  };
+  steps: Array<Record<string, any>>;
+}
+
+export interface CreateCropPlanPayload {
+  crop_type: string;
+  location_id?: number;
+  location_name?: string;
+  lat?: number;
+  lon?: number;
+  address_text?: string;
+  planting_mode: "pot" | "ground";
+  area_value?: number | null;
+  area_unit?: string;
+  plant_count: number;
+  start_date: string;
+  experience_level: "beginner" | "intermediate";
+  plan_goal: "home" | "trial" | "small_farm" | "commercial";
+  timezone?: string;
 }

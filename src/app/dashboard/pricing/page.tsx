@@ -17,14 +17,13 @@ export default function DashboardPricingPage() {
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-emerald-100/60">
-              Pricing strategy
+              Gói dịch vụ
             </p>
             <h2 className="mt-4 font-display text-4xl font-semibold">
-              Gói Plus được làm nổi bật để mở khóa tư vấn Light RAG và hỗ trợ chuyên gia ngay từ bây giờ.
+              Chọn gói phù hợp với tần suất sử dụng của bạn.
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-emerald-50/75">
-              Free phù hợp trải nghiệm giao diện, Pro tập trung vào YOLO và quyền truy cập sớm CNN,
-              còn Plus hoàn thiện hành trình với chat RAG và chuyên gia nông nghiệp.
+              Free phù hợp để dùng thử. Pro dành cho người dùng thường xuyên. Plus phù hợp khi bạn muốn có thêm phần chat hỗ trợ.
             </p>
           </div>
           <div className="rounded-[30px] border border-white/10 bg-white/5 p-5">
@@ -33,15 +32,15 @@ export default function DashboardPricingPage() {
               Gói hiện tại: {user?.currentPlan?.toUpperCase() ?? "FREE"}
             </div>
             <div className="mt-5 space-y-3 text-sm leading-7 text-emerald-50/75">
-              <p>Pro: dùng YOLO xác thực lá ổn định và được ưu tiên khi CNN ra mắt.</p>
-              <p>Plus: thêm Light RAG, chat chuyên gia và trải nghiệm tư vấn sâu hơn.</p>
-              <p>Thiết kế pricing thiên về thuyết phục nâng cấp nhưng vẫn rõ ràng, dễ so sánh.</p>
+              <p>Free: làm quen với giao diện và kiểm tra ảnh cơ bản.</p>
+              <p>Pro: phù hợp nếu bạn kiểm tra ảnh thường xuyên hơn.</p>
+              <p>Plus: mở thêm phần chat hỗ trợ và chuyên gia nông nghiệp.</p>
             </div>
           </div>
         </div>
       </Card>
 
-      <div className="grid gap-5 xl:grid-cols-3">
+      <div className="grid gap-5 xl:grid-cols-2 2xl:grid-cols-3">
         {pricingPlans.map((plan) => (
           <PricingCard
             key={plan.id}

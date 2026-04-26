@@ -94,7 +94,7 @@ export async function detectLeafInImage(src: string): Promise<LeafDetectionResul
       greenRatio: 0,
       plantLikeRatio: 0,
       averageSaturation: 0,
-      reason: "Thiết bị hiện tại chưa hỗ trợ lớp phân tích ảnh cục bộ.",
+      reason: "Thiết bị hiện tại chưa hỗ trợ kiểm tra ảnh cục bộ.",
     };
   }
 
@@ -120,8 +120,7 @@ export async function detectLeafInImage(src: string): Promise<LeafDetectionResul
     const exg = 2 * green - red - blue;
     const plantHue = hue >= 28 && hue <= 170;
     const plantLike = plantHue && saturation >= 0.12 && value >= 0.16;
-    const greenDominant =
-      green >= 42 && green > red * 1.04 && green > blue * 1.02 && exg > 14;
+    const greenDominant = green >= 42 && green > red * 1.04 && green > blue * 1.02 && exg > 14;
 
     saturationSum += saturation;
 
@@ -137,7 +136,7 @@ export async function detectLeafInImage(src: string): Promise<LeafDetectionResul
       greenRatio: 0,
       plantLikeRatio: 0,
       averageSaturation: 0,
-      reason: "Ảnh quá nhỏ hoặc chưa đủ rõ để xác nhận đây là lá cây.",
+      reason: "Ảnh quá nhỏ hoặc chưa đủ rõ để kiểm tra.",
     };
   }
 
@@ -158,16 +157,16 @@ export async function detectLeafInImage(src: string): Promise<LeafDetectionResul
       plantLikeRatio >= 0.22 ||
       exgRatio >= 0.24);
 
-  let reason = "Ảnh có phân bố màu và kết cấu khá giống lá cây, đủ điều kiện qua bước xác thực đầu vào.";
+  let reason = "Ảnh có màu sắc và hình dạng khá giống lá cây, đủ điều kiện để tiếp tục.";
 
   if (!isLeaf && plantLikeRatio < 0.12) {
-    reason = "Ảnh chưa có đủ vùng màu thực vật để hệ thống xác nhận đây là lá cây.";
+    reason = "Ảnh chưa có đủ phần lá cây để hệ thống xác nhận.";
   } else if (!isLeaf && greenRatio < 0.08) {
-    reason = "Vùng xanh chiếm tỷ lệ thấp, nên ảnh này chưa đạt độ tin cậy cho bước phân tích lá.";
+    reason = "Vùng màu xanh còn quá ít, bạn nên chụp gần hơn vào chiếc lá.";
   } else if (!isLeaf) {
-    reason = "Ảnh còn thiếu tương phản hoặc góc chụp chưa tập trung vào phiến lá.";
+    reason = "Ảnh còn thiếu rõ nét hoặc góc chụp chưa tập trung vào lá.";
   } else if (confidence >= 0.74) {
-    reason = "Ảnh lá rõ nét, vùng màu thực vật nổi bật và phù hợp để lưu làm đầu vào sạch cho giai đoạn tiếp theo.";
+    reason = "Ảnh khá rõ và phù hợp để lưu lại cho các bước tiếp theo.";
   }
 
   return {

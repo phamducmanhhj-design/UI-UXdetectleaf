@@ -17,21 +17,19 @@ export function DiagnosisResultCard({
   locked?: boolean;
   onUpgrade?: () => void;
 }) {
-  const classificationReady = Boolean(record?.classificationReady);
-
   return (
     <Card className="relative overflow-hidden rounded-[34px] border-emerald-100 bg-white/90">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-700">
-            Bước 3
+            Kết quả
           </p>
           <h3 className="mt-2 font-display text-3xl font-semibold text-ink">
-            Kết quả xác thực và tư vấn tiếp theo
+            Kết quả kiểm tra ảnh lá
           </h3>
         </div>
         <Badge variant={locked ? "warning" : "success"}>
-          {locked ? "Cần Plus để mở khóa chat" : "Sẵn sàng xem gợi ý"}
+          {locked ? "Mở thêm chat ở gói cao hơn" : "Đã sẵn sàng"}
         </Badge>
       </div>
 
@@ -42,29 +40,17 @@ export function DiagnosisResultCard({
             <h4 className="mt-2 font-display text-3xl font-semibold">{record.disease}</h4>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl bg-white/5 p-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-emerald-50/60">
-                  Xác nhận lá
-                </p>
+                <p className="text-xs uppercase tracking-[0.2em] text-emerald-50/60">Độ tin cậy</p>
                 <p className="mt-2 text-lg font-semibold">
-                  {record.yoloVerified
-                    ? record.leafConfidence
-                      ? formatConfidence(record.leafConfidence)
-                      : "Hợp lệ"
-                    : "Chưa đạt"}
+                  {record.leafConfidence ? formatConfidence(record.leafConfidence) : "Đã xác nhận"}
                 </p>
               </div>
               <div className="rounded-2xl bg-white/5 p-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-emerald-50/60">
-                  Trạng thái CNN
-                </p>
-                <p className="mt-2 text-lg font-semibold">
-                  {classificationReady ? "Đã sẵn sàng" : "Sẽ bổ sung sau"}
-                </p>
+                <p className="text-xs uppercase tracking-[0.2em] text-emerald-50/60">Trạng thái</p>
+                <p className="mt-2 text-lg font-semibold">Ảnh lá hợp lệ</p>
               </div>
               <div className="rounded-2xl bg-white/5 p-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-emerald-50/60">
-                  Nguồn ảnh
-                </p>
+                <p className="text-xs uppercase tracking-[0.2em] text-emerald-50/60">Nguồn ảnh</p>
                 <p className="mt-2 text-lg font-semibold">
                   {record.inputMethod === "capture"
                     ? "Ảnh chụp"
@@ -83,15 +69,13 @@ export function DiagnosisResultCard({
 
           <div className="space-y-4">
             <div className="rounded-[28px] bg-emerald-50 p-5">
-              <p className="text-sm font-semibold text-brand-700">
-                {classificationReady ? "Tóm tắt chẩn đoán" : "Trạng thái hiện tại"}
-              </p>
+              <p className="text-sm font-semibold text-brand-700">Tình trạng hiện tại</p>
               <p className="mt-3 text-sm leading-7 text-slate-700">{record.symptomSummary}</p>
             </div>
             <div className="rounded-[28px] border border-emerald-100 bg-white p-5">
               <p className="flex items-center gap-2 text-sm font-semibold text-brand-700">
                 <Sparkles size={16} />
-                Gợi ý từ Light RAG
+                Gợi ý tiếp theo
               </p>
               <div className="mt-4 space-y-4">
                 {record.recommendations.map((section) => (
@@ -110,7 +94,7 @@ export function DiagnosisResultCard({
         </div>
       ) : (
         <div className="mt-6 rounded-[30px] border border-dashed border-emerald-200 bg-emerald-50/70 px-6 py-10 text-center text-sm leading-7 text-slate-600">
-          Tải ảnh hoặc nạp ảnh mẫu để hiển thị kết quả xác thực lá bằng YOLO.
+          Tải ảnh hoặc dùng ảnh mẫu để xem kết quả kiểm tra.
         </div>
       )}
 
@@ -121,14 +105,13 @@ export function DiagnosisResultCard({
           </div>
           <div>
             <h4 className="font-display text-2xl font-semibold text-ink">
-              Chat Light RAG đang khóa trên gói hiện tại
+              Mở thêm phần chat ở gói cao hơn
             </h4>
             <p className="mt-2 max-w-xl text-sm leading-7 text-slate-600">
-              Gói Plus mở khóa trọn vẹn lớp tư vấn hội thoại, hướng dẫn chuẩn hóa ảnh và chat với
-              chuyên gia nông nghiệp.
+              Bạn vẫn xem được kết quả kiểm tra ảnh. Nếu muốn dùng thêm chat hỗ trợ, hãy nâng cấp gói.
             </p>
           </div>
-          <Button onClick={onUpgrade}>Nâng cấp lên Plus</Button>
+          <Button size="md" onClick={onUpgrade}>Nâng cấp</Button>
         </div>
       ) : null}
     </Card>

@@ -1,16 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { lightRagDocuments } from "@/data/mock/light-rag";
-import { buildChatApiResponse } from "@/lib/light-rag";
+import { buildChatApiResponse } from "@/lib/chat-assistant";
 import { ChatApiRequest, ChatMode } from "@/types";
-
-export async function GET() {
-  return NextResponse.json({
-    kbSize: lightRagDocuments.length,
-    retrievedDocs: lightRagDocuments.slice(0, 3),
-    generatedAt: new Date().toISOString(),
-  });
-}
 
 export async function POST(request: Request) {
   let body: Partial<ChatApiRequest> = {};
@@ -22,8 +13,7 @@ export async function POST(request: Request) {
   }
 
   const query = body.query?.trim();
-  const mode: ChatMode =
-    body.mode === "expert" ? "expert" : body.mode === "advisor" ? "advisor" : "rag";
+  const mode: ChatMode = body.mode === "expert" ? "expert" : "assistant";
 
   if (!query) {
     return NextResponse.json({ error: "Vui lòng gửi trường query." }, { status: 400 });
@@ -32,7 +22,6 @@ export async function POST(request: Request) {
   const response = buildChatApiResponse({
     query,
     mode,
-    documents: lightRagDocuments,
     latestDiagnosis: body.latestDiagnosis ?? null,
   });
 

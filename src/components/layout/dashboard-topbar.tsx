@@ -6,33 +6,38 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useSessionStore } from "@/store/session-store";
 import { getPlanLabel } from "@/lib/utils";
+import { useSessionStore } from "@/store/session-store";
 
 const titleMap: Record<string, { title: string; description: string }> = {
   "/dashboard": {
-    title: "Bảng điều khiển tổng quan",
-    description: "Theo dõi hoạt động xác thực ảnh lá, gợi ý nâng cấp và tình trạng pipeline AI.",
+    title: "Bang dieu khien tong quan",
+    description: "Xem nhanh hoat dong gan day, lich su anh va goi dich vu hien tai.",
   },
   "/dashboard/diagnosis": {
-    title: "Xác thực ảnh lá cây",
-    description: "Tải ảnh hoặc chụp ảnh để chạy bước YOLO kiểm tra ảnh có phải lá cây hay không.",
+    title: "Kiem tra anh la cay",
+    description:
+      "Tai anh hoac chup anh de he thong kiem tra xem day co dung la la cay hay khong.",
   },
   "/dashboard/chat": {
-    title: "Chat tư vấn",
-    description: "Trải nghiệm giao diện hội thoại AI RAG và chuyên gia nông nghiệp cho gói Plus.",
+    title: "Chat tu van",
+    description: "Tro chuyen voi AI hoac mo kenh chuyen gia nong nghiep khi can ho tro sau hon.",
   },
   "/dashboard/history": {
-    title: "Lịch sử xác thực",
-    description: "Tìm lại ảnh lá đã xác thực nhanh chóng theo cây trồng và thời gian phát sinh.",
+    title: "Lich su kiem tra anh",
+    description: "Xem lai nhung anh la ban da luu theo thoi gian.",
   },
   "/dashboard/pricing": {
-    title: "Gói dịch vụ",
-    description: "So sánh quyền lợi Free, Pro và Plus trong cùng một giao diện thuyết phục.",
+    title: "Goi dich vu",
+    description: "So sanh cac goi de chon trai nghiem phu hop voi nhu cau cua ban.",
   },
   "/dashboard/profile": {
-    title: "Hồ sơ người dùng",
-    description: "Quản lý thông tin tài khoản, gói hiện tại và các thiết lập cơ bản.",
+    title: "Ho so nguoi dung",
+    description: "Quan ly thong tin tai khoan va goi ban dang su dung.",
+  },
+  "/dashboard/crop-plans": {
+    title: "Ke hoach trong cay",
+    description: "Theo doi ke hoach cham cay theo dia diem, thoi tiet va tien do thuc hien.",
   },
 };
 
@@ -46,14 +51,20 @@ export function DashboardTopbar({
   const router = useRouter();
   const pathname = usePathname();
   const { user, logout } = useSessionStore();
+
   const pageMeta =
     titleMap[pathname] ??
     (pathname.startsWith("/dashboard/results")
       ? {
-          title: "Kết quả xác thực",
-          description: "Xem chi tiết độ tin cậy YOLO, tình trạng hiện tại và gợi ý bước tiếp theo.",
+          title: "Ket qua kiem tra anh",
+          description: "Xem lai anh da kiem tra va nhung goi y tiep theo.",
         }
-      : titleMap["/dashboard"]);
+      : pathname.startsWith("/dashboard/crop-plans/")
+        ? {
+            title: "Chi tiet ke hoach trong cay",
+            description: "Mo tung buoc can lam, xem lich va cap nhat tien do cham cay.",
+          }
+        : titleMap["/dashboard"]);
 
   return (
     <div className="sticky top-0 z-30 border-b border-white/10 bg-[#10231c]/80 px-4 py-4 backdrop-blur-xl sm:px-6 lg:px-10">
@@ -66,26 +77,24 @@ export function DashboardTopbar({
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-emerald-100/60">
               Leafiq workspace
             </p>
-            <h1 className="mt-2 font-display text-2xl font-semibold text-white">
-              {pageMeta.title}
-            </h1>
+            <h1 className="mt-2 font-display text-2xl font-semibold text-white">{pageMeta.title}</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-emerald-50/75">
               {pageMeta.description}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 xl:justify-end">
-          <Badge variant="dark">Gói {getPlanLabel(user?.currentPlan ?? "free")}</Badge>
-          <Button variant="secondary" size="sm" onClick={onOpenUpgrade}>
-            <Rocket size={16} />
-            Nâng cấp
+        <div className="flex flex-wrap items-center gap-2 xl:justify-end">
+          <Badge variant="dark">Goi {getPlanLabel(user?.currentPlan ?? "free")}</Badge>
+          <Button variant="secondary" size="sm" className="px-4" onClick={onOpenUpgrade}>
+            <Rocket size={15} />
+            Nang cap
           </Button>
           <Link
             href="/dashboard/pricing"
             className="inline-flex h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm font-medium text-white/90 transition hover:bg-white/10"
           >
-            Xem quyền lợi
+            Xem goi
           </Link>
           <div className="flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-3 py-2">
             <div className="flex items-center gap-2">
@@ -103,7 +112,7 @@ export function DashboardTopbar({
               }}
               className="rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-white/70 transition hover:bg-white/10 hover:text-white"
             >
-              Đăng xuất
+              Dang xuat
             </button>
           </div>
         </div>

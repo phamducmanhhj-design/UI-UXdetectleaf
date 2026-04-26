@@ -1,32 +1,36 @@
 import Link from "next/link";
-import { CreditCard, History, MessageSquareText, ScanSearch } from "lucide-react";
+import { CalendarRange, CreditCard, History, MessageSquareText, ScanSearch } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 
 const quickLinks = [
   {
-    title: "Bắt đầu xác thực ảnh",
-    description:
-      "Upload ảnh hoặc chụp ảnh để khởi động bước YOLO kiểm tra ảnh có phải lá cây.",
+    title: "Kiem tra anh la",
+    description: "Tai anh hoac chup anh de kiem tra xem day co dung la la cay hay khong.",
     href: "/dashboard/diagnosis",
     icon: ScanSearch,
   },
   {
-    title: "Chat tư vấn",
-    description:
-      "Mở hội thoại AI RAG hoặc chuyên gia nông nghiệp trong giao diện chat chuyên nghiệp.",
+    title: "Lap ke hoach trong cay",
+    description: "Chon dia diem, tao lich cham cay theo tung buoc va nhan nhac viec dung luc.",
+    href: "/dashboard/crop-plans",
+    icon: CalendarRange,
+  },
+  {
+    title: "Chat tu van",
+    description: "Mo phan chat de hoi AI hoac chuyen gia nong nghiep.",
     href: "/dashboard/chat",
     icon: MessageSquareText,
   },
   {
-    title: "Lịch sử xác thực",
-    description: "Xem lại các lần xác thực ảnh lá theo cây trồng và thời gian.",
+    title: "Lich su anh",
+    description: "Xem lai nhung anh la ban da kiem tra truoc do va mo nhanh ket qua cu.",
     href: "/dashboard/history",
     icon: History,
   },
   {
-    title: "Quyền lợi gói dịch vụ",
-    description: "So sánh Free, Pro và Plus để chọn trải nghiệm phù hợp hơn.",
+    title: "Xem goi dich vu",
+    description: "So sanh cac goi de chon trai nghiem phu hop hon voi nhu cau.",
     href: "/dashboard/pricing",
     icon: CreditCard,
   },
@@ -34,6 +38,7 @@ const quickLinks = [
 
 const panelAccents = [
   "from-white via-emerald-50/80 to-emerald-100/70",
+  "from-white via-lime-50/85 to-emerald-100/70",
   "from-white via-sky-50/80 to-emerald-50/70",
   "from-white via-lime-50/75 to-emerald-50/70",
   "from-white via-amber-50/70 to-lime-50/80",

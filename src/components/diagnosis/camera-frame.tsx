@@ -2,14 +2,7 @@
 
 import type { RefObject } from "react";
 import Image from "next/image";
-import {
-  Camera,
-  CameraOff,
-  CircleAlert,
-  RefreshCcw,
-  ScanSearch,
-  SwitchCamera,
-} from "lucide-react";
+import { Camera, CameraOff, CircleAlert, RefreshCcw, ScanSearch, SwitchCamera } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -54,11 +47,9 @@ export function CameraFrame({
       <div className="mb-4 flex items-center justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-700">
-            Ảnh xem trước
+            Xem trước ảnh
           </p>
-          <h3 className="mt-2 font-display text-2xl font-semibold text-ink">
-            Khung xem trước ảnh lá
-          </h3>
+          <h3 className="mt-2 font-display text-2xl font-semibold text-ink">Khung xem trước</h3>
         </div>
         <div className="rounded-2xl bg-emerald-100 p-3 text-brand-700">
           <Camera size={20} />
@@ -100,14 +91,13 @@ export function CameraFrame({
             <div className="absolute inset-0 bg-gradient-to-t from-[#08140f]/80 via-transparent to-transparent" />
             <div className="absolute inset-x-6 bottom-6 rounded-[24px] border border-white/12 bg-[#07120f]/72 p-5 text-white backdrop-blur">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-lime-200">
-                Camera trực tiếp
+                Camera
               </p>
               <h4 className="mt-2 font-display text-2xl font-semibold">
-                Mở camera để canh lá trước khi chạy YOLO
+                Mở camera để chụp nhanh ảnh lá
               </h4>
               <p className="mt-3 text-sm leading-7 text-white/78">
-                Bạn có thể chụp ngay trong giao diện chẩn đoán, đổi camera trước sau và lưu ảnh vào
-                khung xem trước mà không cần chuyển tab.
+                Bạn có thể chụp trực tiếp trên giao diện hoặc dùng ảnh đã có sẵn trong thiết bị.
               </p>
               <div className="mt-4">
                 <Button variant="secondary" onClick={onOpenCamera} disabled={busy}>
@@ -128,7 +118,7 @@ export function CameraFrame({
           <div className="absolute inset-x-6 bottom-6 rounded-[24px] border border-white/10 bg-[#07120f]/78 p-4 text-white backdrop-blur">
             <div className="flex items-center gap-3">
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-lime-200 border-t-transparent" />
-              <p className="text-sm font-medium">Đang xin quyền camera và khởi động luồng xem trước…</p>
+              <p className="text-sm font-medium">Đang mở camera...</p>
             </div>
           </div>
         ) : null}
@@ -140,7 +130,7 @@ export function CameraFrame({
                 Camera sẵn sàng
               </p>
               <p className="mt-1 text-sm text-white/78">
-                Canh phiến lá vào giữa khung rồi bấm chụp để đưa ảnh sang bước xác thực.
+                Canh chiếc lá vào giữa khung rồi bấm chụp ảnh.
               </p>
             </div>
 
@@ -172,20 +162,13 @@ export function CameraFrame({
                   Trạng thái camera
                 </p>
                 <p className="mt-2 text-sm leading-7 text-white/82">
-                  {cameraError ??
-                    "Camera hiện chưa sẵn sàng. Bạn có thể mở lại camera hoặc chuyển sang tải ảnh từ thiết bị."}
+                  {cameraError ?? "Camera hiện chưa sẵn sàng. Bạn có thể mở lại camera hoặc chuyển sang tải ảnh từ thiết bị."}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   {cameraState !== "unsupported" ? (
                     <Button variant="secondary" onClick={onOpenCamera} disabled={busy}>
                       <RefreshCcw size={18} />
                       Mở lại camera
-                    </Button>
-                  ) : null}
-                  {previewUrl ? (
-                    <Button variant="ghost" className="text-white hover:bg-white/10" onClick={onOpenCamera} disabled={busy}>
-                      <Camera size={18} />
-                      Thử lại camera
                     </Button>
                   ) : null}
                 </div>
@@ -201,14 +184,14 @@ export function CameraFrame({
                 Ảnh đã sẵn sàng
               </p>
               <p className="mt-1 text-sm text-white/78">
-                Bạn có thể xác thực ngay hoặc mở camera để chụp lại một ảnh mới rõ hơn.
+                Bạn có thể kiểm tra ảnh này ngay hoặc chụp lại một ảnh mới rõ hơn.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-3">
               <Button variant="secondary" onClick={onOpenCamera} disabled={busy}>
                 <RefreshCcw size={18} />
-                Chụp lại bằng camera
+                Chụp lại
               </Button>
             </div>
           </div>

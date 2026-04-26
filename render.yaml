@@ -1,10 +1,8 @@
 services:
   - type: web
-    name: leafiq-frontend-render
+    name: leafiq-frontend
     runtime: node
     plan: free
-    repo: https://github.com/manhfaa/leafiq-frontend-render
-    branch: main
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npx next start -H 0.0.0.0 -p $PORT
     healthCheckPath: /
@@ -12,3 +10,32 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 20
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: https://leafiq-backend.onrender.com
+
+  - type: web
+    name: leafiq-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --noinput
+    startCommand: gunicorn core.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /admin/login/
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2
+      - key: DEBUG
+        value: False
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: FRONTEND_ORIGIN
+        value: https://leafiq-frontend.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://leafiq-frontend.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://leafiq-backend.onrender.com
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SUPABASE_DB_URL
+        sync: false

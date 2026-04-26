@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 
 import { UpgradeModal } from "@/components/pricing/upgrade-modal";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,8 +10,7 @@ import { DashboardTopbar } from "./dashboard-topbar";
 import { Sidebar } from "./sidebar";
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  const { isAuthenticated } = useSessionStore();
+  const { initialized, hydrate } = useSessionStore();
   const [mounted, setMounted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
@@ -22,12 +20,12 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (mounted && !isAuthenticated) {
-      router.replace("/login");
+    if (mounted) {
+      void hydrate();
     }
-  }, [isAuthenticated, mounted, router]);
+  }, [hydrate, mounted]);
 
-  if (!mounted) {
+  if (!mounted || !initialized) {
     return (
       <div className="min-h-screen bg-dashboard-mesh px-6 py-8">
         <div className="grid gap-6 lg:grid-cols-[290px_minmax(0,1fr)]">

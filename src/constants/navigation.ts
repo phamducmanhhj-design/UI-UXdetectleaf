@@ -1,18 +1,19 @@
 export const landingNavItems = [
-  { label: "Trang chủ", href: "#top" },
-  { label: "Tính năng", href: "#tinh-nang" },
-  { label: "Cây trồng hỗ trợ", href: "#cay-trong" },
-  { label: "Quy trình hoạt động", href: "#quy-trinh" },
-  { label: "Gói dịch vụ", href: "#goi-dich-vu" },
-  { label: "Thành viên dự án", href: "#thanh-vien" },
+  { label: "Trang chu", href: "#top" },
+  { label: "Tinh nang", href: "#tinh-nang" },
+  { label: "Cay trong ho tro", href: "#cay-trong" },
+  { label: "Quy trinh hoat dong", href: "#quy-trinh" },
+  { label: "Goi dich vu", href: "#goi-dich-vu" },
+  { label: "Thanh vien du an", href: "#thanh-vien" },
 ];
 
 export const dashboardNavItems = [
-  { label: "Tổng quan", href: "/dashboard" },
-  { label: "Chẩn đoán", href: "/dashboard/diagnosis" },
-  { label: "Kết quả", href: "/dashboard/results/demo-corn-blight" },
-  { label: "Chat tư vấn", href: "/dashboard/chat" },
-  { label: "Lịch sử", href: "/dashboard/history" },
-  { label: "Gói dịch vụ", href: "/dashboard/pricing" },
-  { label: "Hồ sơ", href: "/dashboard/profile" },
+  { label: "Tong quan", href: "/dashboard" },
+  { label: "Xac thuc anh", href: "/dashboard/diagnosis" },
+  { label: "Ke hoach trong cay", href: "/dashboard/crop-plans" },
+  { label: "Ket qua", href: "/dashboard/results/demo-corn-blight" },
+  { label: "Chat tu van", href: "/dashboard/chat" },
+  { label: "Lich su", href: "/dashboard/history" },
+  { label: "Goi dich vu", href: "/dashboard/pricing" },
+  { label: "Ho so", href: "/dashboard/profile" },
 ];

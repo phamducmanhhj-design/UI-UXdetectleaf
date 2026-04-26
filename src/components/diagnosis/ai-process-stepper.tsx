@@ -23,7 +23,7 @@ function getStateIcon(state: DiagnosisStepState) {
 
 function getStateLabel(state: DiagnosisStepState) {
   if (state === "success") return "Hoàn tất";
-  if (state === "warning") return "Cần kiểm tra lại";
+  if (state === "warning") return "Cần thử lại";
   if (state === "locked") return "Đang khóa";
   if (state === "processing") return "Đang chạy";
   if (state === "queued") return "Đang chờ";
@@ -66,7 +66,7 @@ export function AIProcessStepper({ steps }: { steps: StepItem[] }) {
             </div>
 
             <p className="mt-5 text-xs font-semibold uppercase tracking-[0.24em] text-brand-700">
-              Giai đoạn {index + 1}
+              Bước {index + 1}
             </p>
             <h3 className="mt-2 font-display text-2xl font-semibold text-ink">{step.title}</h3>
             <p className="mt-3 text-sm leading-7 text-slate-600">{step.description}</p>

@@ -16,10 +16,10 @@ export function HeroSection() {
       <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <Reveal className="max-w-2xl">
           <div className="inline-flex rounded-full border border-brand-100 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-brand-800 shadow-soft">
-            AI xác thực ảnh lá cây thế hệ mới
+            Kiểm tra ảnh lá cây dễ hiểu và dễ dùng
           </div>
           <h1 className="mt-7 font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
-            Xác thực ảnh lá cây bằng AI theo quy trình rõ ràng, đẹp và đáng tin cậy.
+            Tải ảnh lá cây lên và nhận kết quả nhanh trong một giao diện dễ dùng.
           </h1>
           <p className="mt-6 text-lg leading-8 text-slate-600">
             {brand.description} {brand.slogan}
@@ -27,7 +27,7 @@ export function HeroSection() {
 
           <div className="mt-9 flex flex-wrap gap-4">
             <Link href="/login" className={buttonVariants({ variant: "primary", size: "lg" })}>
-              Bắt đầu xác thực ảnh
+              Bắt đầu ngay
               <ArrowRight size={18} />
             </Link>
             <a href="#tinh-nang" className={buttonVariants({ variant: "secondary", size: "lg" })}>
@@ -37,9 +37,9 @@ export function HeroSection() {
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
-              { label: "Phân tích", value: "YOLO xác thực lá" },
-              { label: "Tư vấn", value: "RAG + Chuyên gia" },
-              { label: "Lộ trình", value: "CNN bổ sung sau" },
+              { label: "Bước 1", value: "Tải ảnh hoặc chụp ảnh" },
+              { label: "Bước 2", value: "Kiểm tra xem có phải lá cây" },
+              { label: "Bước 3", value: "Lưu kết quả và hỏi tiếp" },
             ].map((item) => (
               <Card key={item.label} className="rounded-[24px] p-4">
                 <p className="text-sm text-slate-500">{item.label}</p>
@@ -80,7 +80,7 @@ export function HeroSection() {
                     className="w-full rounded-[22px]"
                   />
                   <div className="absolute right-5 top-5 rounded-full bg-brand-400 px-3 py-1 text-xs font-semibold text-emerald-950">
-                    YOLO verified 96%
+                    Ảnh hợp lệ
                   </div>
                 </div>
               </div>
@@ -92,16 +92,16 @@ export function HeroSection() {
                       <Camera size={20} />
                     </div>
                     <div>
-                      <p className="text-sm text-slate-500">Image preview</p>
+                      <p className="text-sm text-slate-500">Xem trước ảnh</p>
                       <h3 className="font-display text-xl font-semibold text-ink">
-                        Kiểm tra ảnh trước khi qua YOLO
+                        Kiểm tra ảnh trước khi bắt đầu
                       </h3>
                     </div>
                   </div>
                   <div className="mt-4 rounded-[26px] border border-emerald-100 bg-white p-3">
                     <Image
                       src="/illustrations/scan-panel.svg"
-                      alt="Khung xem trước ảnh AI"
+                      alt="Khung xem trước ảnh"
                       width={360}
                       height={240}
                       className="w-full rounded-[20px]"
@@ -116,10 +116,10 @@ export function HeroSection() {
                     </div>
                     <div>
                       <p className="text-sm uppercase tracking-[0.24em] text-emerald-100/60">
-                        Thương hiệu
+                        Dễ sử dụng
                       </p>
                       <p className="mt-2 font-display text-2xl font-semibold">
-                        Leafiq tạo cảm giác tin cậy ngay lần đầu truy cập.
+                        Leafiq được thiết kế để người dùng phổ thông vẫn có thể thao tác dễ dàng.
                       </p>
                     </div>
                   </div>

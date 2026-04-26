@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
 
 import { PricingCard } from "@/components/pricing/pricing-card";
 import { Button } from "@/components/ui/button";
@@ -12,7 +11,7 @@ import { pricingPlans } from "@/data/mock/plans";
 import { useSessionStore } from "@/store/session-store";
 
 export default function DashboardProfilePage() {
-  const { user, updateProfile, setPlan } = useSessionStore();
+  const { user, updateProfileLocal, setPlan } = useSessionStore();
   const [name, setName] = useState(user?.name ?? "");
   const [email, setEmail] = useState(user?.email ?? "");
 
@@ -44,9 +43,10 @@ export default function DashboardProfilePage() {
               </h2>
               <p className="mt-2 text-sm text-emerald-50/75">{user?.email}</p>
               <div className="mt-5 rounded-[24px] border border-white/10 bg-white/5 px-4 py-4 text-sm leading-7 text-emerald-50/75">
-                Gói hiện tại: <span className="font-semibold text-lime-200">{currentPlan?.name ?? "Free"}</span>
+                Gói hiện tại:{" "}
+                <span className="font-semibold text-lime-200">{currentPlan?.name ?? "Free"}</span>
                 <br />
-                Bạn có thể chỉnh sửa hồ sơ demo ngay tại đây để kiểm tra trạng thái UI sau khi lưu.
+                Bạn có thể cập nhật tên hiển thị và email ngay tại đây.
               </div>
             </div>
           </div>
@@ -60,60 +60,29 @@ export default function DashboardProfilePage() {
           <div className="mt-5 flex gap-3">
             <Button
               onClick={() => {
-                updateProfile({ name, email });
+                updateProfileLocal({ name, email });
               }}
             >
               Lưu thay đổi
             </Button>
-            <Button variant="secondary">Đổi avatar</Button>
           </div>
         </Card>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-        <Card className="rounded-[34px] border-white/10 bg-white/5 text-white">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-100/60">
-            Bảo mật cơ bản
-          </p>
-          <div className="mt-5 space-y-4">
-            {[
-              {
-                icon: Mail,
-                title: "Xác minh email",
-                description: "Mô phỏng trạng thái xác minh để giao diện tài khoản đầy đủ hơn.",
-              },
-              {
-                icon: LockKeyhole,
-                title: "Bảo vệ tài khoản",
-                description: "Cho thấy vị trí thiết lập mật khẩu và cơ chế bảo vệ truy cập sau này.",
-              },
-              {
-                icon: ShieldCheck,
-                title: "Thông báo đăng nhập",
-                description: "Màn hình hồ sơ sẵn sàng mở rộng khi tích hợp backend thật.",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="rounded-[28px] border border-white/10 bg-white/5 p-5">
-                  <div className="flex items-start gap-4">
-                    <div className="rounded-2xl bg-white/10 p-3">
-                      <Icon size={20} className="text-lime-200" />
-                    </div>
-                    <div>
-                      <h3 className="font-display text-2xl font-semibold">{item.title}</h3>
-                      <p className="mt-3 text-sm leading-7 text-emerald-50/75">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+      <Card className="rounded-[34px] border-white/10 bg-white/5 text-white">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-100/60">
+              Gói dịch vụ
+            </p>
+            <h3 className="mt-2 font-display text-3xl font-semibold">Chọn gói phù hợp với bạn</h3>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-emerald-50/75">
+              Mỗi gói phù hợp với một mức sử dụng khác nhau. Bạn có thể nâng cấp bất cứ lúc nào.
+            </p>
           </div>
-        </Card>
+        </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="mt-6 grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
           {pricingPlans.map((plan) => (
             <PricingCard
               key={plan.id}
@@ -123,7 +92,7 @@ export default function DashboardProfilePage() {
             />
           ))}
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

@@ -2,64 +2,53 @@
 
 import type { ChangeEvent } from "react";
 import { useRef } from "react";
-import {
-  ArrowRight,
-  Camera,
-  CheckCircle2,
-  FileImage,
-  PlayCircle,
-  Sparkles,
-  Upload,
-} from "lucide-react";
+import { ArrowRight, Camera, CheckCircle2, FileImage, PlayCircle, Sparkles, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { DiagnosisInputMethod, DiagnosisStatus } from "@/types";
 
 const statusLabelMap: Record<DiagnosisStatus, string> = {
-  idle: "Sẵn sàng nhận ảnh lá",
+  idle: "Sẵn sàng nhận ảnh",
   uploading: "Đang chuẩn bị ảnh",
-  scanning: "YOLO đang xác thực ảnh lá",
-  success: "Ảnh đã được xác thực",
-  "invalid-image": "Ảnh chưa đạt điều kiện lá cây",
-  locked: "Tính năng bổ sung đang khóa",
+  scanning: "Đang kiểm tra ảnh",
+  success: "Ảnh đã được xác nhận",
+  "invalid-image": "Ảnh chưa phù hợp",
+  locked: "Tính năng đang khóa",
 };
 
 const tips = [
-  "Ưu tiên một phiến lá nổi bật, đủ sáng và không bị che khuất.",
-  "Leafiq hiện xác thực ảnh lá bằng YOLO ngay trên trình duyệt.",
-  "Ảnh hợp lệ sẽ được lưu để dùng tiếp cho chat Light RAG và lớp CNN sau này.",
+  "Ưu tiên một chiếc lá rõ, đủ sáng và không bị che khuất.",
+  "Nên để lá chiếm phần lớn khung hình để hệ thống nhận biết dễ hơn.",
+  "Sau khi ảnh hợp lệ, bạn có thể lưu kết quả và tiếp tục hỏi AI hoặc chuyên gia.",
 ];
 
 const options = [
   {
     key: "upload",
-    title: "Tải ảnh lá",
-    description:
-      "Chọn ảnh có vùng lá rõ, chiếm phần lớn khung hình để YOLO nhận diện ổn định hơn.",
-    hint: "Phù hợp khi đã có ảnh sẵn",
+    title: "Tải ảnh",
+    description: "Chọn ảnh lá đã có sẵn trong thiết bị của bạn.",
+    hint: "Từ thiết bị",
     tone: "from-emerald-100 via-emerald-50 to-white",
-    badge: "Từ thiết bị",
+    badge: "Ảnh có sẵn",
     icon: Upload,
   },
   {
     key: "capture",
-    title: "Chụp ảnh lá",
-    description:
-      "Mở camera trực tiếp ngay trong khung chẩn đoán để canh phiến lá, đổi camera trước sau và chụp nhanh mà không rời khỏi trang.",
-    hint: "Camera trực tiếp",
+    title: "Chụp ảnh",
+    description: "Mở camera để chụp nhanh một ảnh lá ngay trên giao diện.",
+    hint: "Mở camera",
     tone: "from-teal-100 via-emerald-50 to-white",
-    badge: "Từ camera",
+    badge: "Chụp mới",
     icon: Camera,
   },
   {
     key: "sample",
     title: "Dùng ảnh mẫu",
-    description:
-      "Nạp một ảnh demo để xem toàn bộ luồng xác thực ảnh, lưu kết quả và mở chat Light RAG.",
-    hint: "Dễ xem luồng sản phẩm",
+    description: "Xem thử toàn bộ quy trình bằng ảnh minh họa có sẵn.",
+    hint: "Xem nhanh",
     tone: "from-lime-100 via-emerald-50 to-white",
-    badge: "Demo nhanh",
+    badge: "Demo",
     icon: FileImage,
   },
 ] as const;
@@ -118,21 +107,20 @@ export function UploadPanel({
       <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/60 to-transparent" />
 
       <div className="relative p-6 sm:p-7">
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1.2fr)_320px] xl:items-start">
+        <div className="grid gap-5 2xl:grid-cols-[minmax(0,1.2fr)_320px] 2xl:items-start">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/85 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700 shadow-soft">
               <Sparkles size={14} />
-              Bước 1 · Đầu vào hình ảnh
+              Bước 1 · Chọn ảnh
             </div>
 
-            <h3 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight text-ink sm:text-[2.25rem]">
-              Tải ảnh hoặc chụp ảnh lá với bố cục rõ, sạch và dễ xác thực
+            <h3 className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-tight text-ink sm:text-[2.25rem]">
+              Tải ảnh hoặc chụp ảnh lá thật rõ để hệ thống kiểm tra
             </h3>
 
-            <p className="mt-4 max-w-2xl text-sm leading-8 text-slate-600 sm:text-[15px]">
-              Leafiq hiện tập trung vào bước YOLO để kiểm tra ảnh đầu vào có đúng là lá cây hay
-              không. Sau khi ảnh đạt điều kiện, bạn có thể lưu kết quả và dùng tiếp trong chat
-              Light RAG, trước khi lớp CNN được bổ sung ở giai đoạn sau.
+            <p className="mt-4 max-w-3xl text-sm leading-8 text-slate-600 sm:text-[15px]">
+              Leafiq sẽ kiểm tra xem ảnh bạn gửi lên có đúng là lá cây hay không. Nếu ảnh phù hợp,
+              bạn có thể lưu lại kết quả và tiếp tục hỏi AI hoặc chuyên gia.
             </p>
           </div>
 
@@ -148,7 +136,7 @@ export function UploadPanel({
             </div>
 
             <p className="mt-4 text-sm font-semibold text-slate-900">
-              Thiết lập ảnh tốt ngay từ đầu để YOLO xác thực nhanh và ổn định hơn.
+              Một ảnh rõ ngay từ đầu sẽ cho kết quả kiểm tra ổn định hơn.
             </p>
 
             <div className="mt-4 space-y-3">
@@ -162,13 +150,11 @@ export function UploadPanel({
           </div>
         </div>
 
-        <div className="mt-7 grid gap-4 md:grid-cols-3">
+        <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {options.map((option) => {
             const Icon = option.icon;
             const cameraFallback =
-              option.key === "capture" && !cameraSupported
-                ? "Camera thiết bị / fallback"
-                : option.hint;
+              option.key === "capture" && !cameraSupported ? "Thiết bị / camera" : option.hint;
 
             return (
               <button
@@ -192,11 +178,11 @@ export function UploadPanel({
                   </span>
                 </div>
 
-                <h4 className="relative mt-16 font-display text-[1.75rem] font-semibold leading-tight text-ink">
+                <h4 className="relative mt-16 font-display text-[1.9rem] font-semibold leading-tight text-ink sm:text-[2.1rem] xl:text-[1.75rem]">
                   {option.title}
                 </h4>
 
-                <p className="relative mt-3 text-sm leading-7 text-slate-600">
+                <p className="relative mt-3 max-w-[24rem] text-sm leading-7 text-slate-600">
                   {option.description}
                 </p>
 
@@ -217,21 +203,20 @@ export function UploadPanel({
         <div className="mt-6 flex flex-col gap-4 rounded-[30px] border border-emerald-100 bg-white/82 p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700">
-              Sẵn sàng chạy YOLO
+              Sẵn sàng kiểm tra ảnh
             </p>
             <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600">
-              Khi đã có ảnh, bắt đầu xác thực để kiểm tra đầu vào có phải lá cây hay không. Bạn
-              cũng có thể nạp ảnh demo để xem nhanh toàn bộ trải nghiệm.
+              Khi đã có ảnh, bấm bắt đầu để hệ thống kiểm tra xem ảnh đó có đúng là lá cây hay không.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3">
             <Button variant="dark" loading={busy} onClick={onStart}>
               <PlayCircle size={18} />
-              Bắt đầu xác thực
+              Bắt đầu kiểm tra
             </Button>
             <Button variant="secondary" onClick={onUseSample}>
-              Dùng ảnh demo
+              Dùng ảnh mẫu
             </Button>
           </div>
         </div>

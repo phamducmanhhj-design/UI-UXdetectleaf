@@ -22,40 +22,40 @@ export function UpgradeBanner({
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-lime-100">
               <Crown size={14} />
-              Gói hiện tại: {currentPlan.toUpperCase()}
+              Goi hien tai: {currentPlan.toUpperCase()}
             </div>
 
             <h2 className="mt-5 font-display text-3xl font-semibold">
-              Mở khóa Leafiq Plus để nhận khuyến nghị RAG và chat trực tiếp với chuyên gia
-              nông nghiệp.
+              Nang cap de luu lich su day du hon va nhan them ho tro khi can.
             </h2>
 
             <p className="mt-4 max-w-2xl text-sm leading-7 text-emerald-50/80">
-              Leafiq Plus phù hợp khi bạn cần tư vấn sâu hơn, truy vấn dữ liệu nông nghiệp bằng
-              Light RAG và nhận hỗ trợ gần với tình huống thực địa hơn.
+              Neu ban dung thuong xuyen, cac goi cao hon se giup luu ket qua tot hon va mo
+              them phan chat ho tro.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button variant="secondary" onClick={onOpenUpgrade}>
+              <Button variant="secondary" size="sm" onClick={onOpenUpgrade}>
                 <Sparkles size={16} />
-                Nâng cấp ngay
+                Nang cap
               </Button>
-              <Link href="/dashboard/pricing" className={buttonVariants({ variant: "outline" })}>
-                Xem chi tiết gói
+              <Link
+                href="/dashboard/pricing"
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+              >
+                Xem chi tiet
               </Link>
             </div>
           </div>
 
           <div className="rounded-[30px] border border-white/10 bg-white/10 p-5 backdrop-blur-sm">
-            <p className="text-xs uppercase tracking-[0.24em] text-emerald-100/65">
-              Leafiq impact
-            </p>
+            <p className="text-xs uppercase tracking-[0.24em] text-emerald-100/65">Loi ich de thay</p>
 
             <div className="mt-5 space-y-4">
               {[
-                "Tư vấn sau xác thực dưới dạng hội thoại dễ hiểu, bám sát ngữ cảnh.",
-                "Ưu tiên người dùng cần xử lý nhanh ngoài hiện trường hoặc tại vườn.",
-                "Giao diện chuyên gia tạo cảm giác đồng hành rõ ràng và đáng tin cậy.",
+                "Luu duoc nhieu ket qua hon.",
+                "Chat AI thuan tien hon khi can hoi nhanh.",
+                "Co them kenh hoi chuyen gia nong nghiep o goi cao hon.",
               ].map((item) => (
                 <div
                   key={item}

@@ -20,10 +20,10 @@ export function RecentDiagnosisPanel() {
       <div className="relative flex items-center justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-emerald-700/70">
-            Xác thực gần đây
+            Xac thuc gan day
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold text-slate-950">
-            Các ảnh lá nổi bật trong tuần này
+            Cac anh la noi bat trong tuan nay
           </h2>
         </div>
 
@@ -31,7 +31,7 @@ export function RecentDiagnosisPanel() {
           href="/dashboard/history"
           className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/70 px-4 py-2 text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:border-brand-300 hover:bg-white hover:text-slate-950"
         >
-          Xem tất cả
+          Xem tat ca
           <ArrowUpRight size={16} />
         </Link>
       </div>
@@ -54,7 +54,7 @@ export function RecentDiagnosisPanel() {
             <p className="mt-3 text-sm leading-7 text-slate-600">{item.note}</p>
 
             <div className="mt-5 flex items-center justify-between text-sm text-slate-500">
-              <span>Độ tin cậy YOLO</span>
+              <span>Do tin cay YOLO</span>
               <span className="font-semibold text-emerald-700">
                 {formatConfidence(item.leafConfidence ?? item.confidence)}
               </span>

@@ -30,8 +30,19 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
-            <Link href="/login" className="text-sm font-medium text-slate-700 transition hover:text-brand-700">
-              Đăng nhập
+
+            <Link
+              href="/login?next=/dashboard"
+              className="text-sm font-medium text-slate-700 transition hover:text-brand-700"
+            >
+              Dashboard
+            </Link>
+
+            <Link
+              href="/login"
+              className="text-sm font-medium text-slate-700 transition hover:text-brand-700"
+            >
+              Dang nhap
             </Link>
           </nav>
 
@@ -40,7 +51,7 @@ export function Navbar() {
               {brand.slogan}
             </span>
             <Link href="/login" className={buttonVariants({ variant: "primary" })}>
-              Dùng thử ngay
+              Dung thu ngay
             </Link>
           </div>
 
@@ -67,12 +78,21 @@ export function Navbar() {
                   {item.label}
                 </a>
               ))}
+
+              <Link
+                href="/login?next=/dashboard"
+                className="rounded-2xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-emerald-50 hover:text-brand-700"
+                onClick={() => setOpen(false)}
+              >
+                Dashboard
+              </Link>
+
               <Link
                 href="/login"
                 className={cn(buttonVariants({ variant: "primary" }), "w-full")}
                 onClick={() => setOpen(false)}
               >
-                Dùng thử ngay
+                Dung thu ngay
               </Link>
             </div>
           </div>

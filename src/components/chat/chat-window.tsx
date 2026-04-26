@@ -16,10 +16,7 @@ export function ChatWindow({
         {messages.map((message) => {
           const user = message.role === "user";
           return (
-            <div
-              key={message.id}
-              className={`flex ${user ? "justify-end" : "justify-start"}`}
-            >
+            <div key={message.id} className={`flex ${user ? "justify-end" : "justify-start"}`}>
               <div
                 className={`max-w-[85%] rounded-[28px] px-4 py-4 ${
                   user
@@ -34,29 +31,6 @@ export function ChatWindow({
                 <p className={`text-sm leading-7 ${user ? "text-slate-700" : "text-emerald-50/80"}`}>
                   {message.content}
                 </p>
-                {message.citations?.length ? (
-                  <div className="mt-4 space-y-2 rounded-[20px] bg-black/5 p-3">
-                    <p className={`text-[11px] font-semibold uppercase tracking-[0.22em] ${user ? "text-slate-500" : "text-lime-200"}`}>
-                      Nguồn tham chiếu
-                    </p>
-                    {message.citations.map((citation) => (
-                      <a
-                        key={citation.id}
-                        href={citation.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`block rounded-2xl border px-3 py-2 text-xs leading-6 transition ${
-                          user
-                            ? "border-slate-200 text-slate-600 hover:bg-slate-50"
-                            : "border-white/10 text-emerald-50/80 hover:bg-white/5"
-                        }`}
-                      >
-                        <span className="font-semibold">{citation.title}</span>
-                        <span className="block opacity-80">{citation.sourceName}</span>
-                      </a>
-                    ))}
-                  </div>
-                ) : null}
               </div>
             </div>
           );

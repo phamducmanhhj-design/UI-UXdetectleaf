@@ -31,7 +31,7 @@ export default function DashboardOverviewPage() {
               Health metrics
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold text-slate-950">
-              Tín hiệu vận hành mô phỏng
+              Tin hieu van hanh mo phong
             </h2>
 
             <div className="mt-6 space-y-4">
@@ -55,10 +55,7 @@ export default function DashboardOverviewPage() {
 
       <QuickAccessPanel />
 
-      <UpgradeBanner
-        currentPlan={user?.currentPlan ?? "free"}
-        onOpenUpgrade={() => setOpen(true)}
-      />
+      <UpgradeBanner currentPlan={user?.currentPlan ?? "free"} onOpenUpgrade={() => setOpen(true)} />
 
       <UpgradeModal open={open} onClose={() => setOpen(false)} />
     </div>
